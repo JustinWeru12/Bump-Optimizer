@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ambient-gradient text-text-primary font-sans min-h-screen;
+}
+
+/* Custom Slider Styling to match design */
+input[type=range] {
+  -webkit-appearance: none; 
+  background: transparent; 
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #6C63FF; /* brand-primary */
+  cursor: pointer;
+  margin-top: -6px; 
+  box-shadow: 0 2px 6px rgba(108, 99, 255, 0.4);
+  border: 2px solid #FFFFFF;
+}
+
+input[type=range]::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #6C63FF;
+  cursor: pointer;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(108, 99, 255, 0.4);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  cursor: pointer;
+  background: #ECEFF6;
+  border-radius: 999px;
+}
+
+input[type=range]::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  cursor: pointer;
+  background: #ECEFF6;
+  border-radius: 999px;
+}
+
+input[type=range]:focus {
+  outline: none; 
+}

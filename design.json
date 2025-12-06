@@ -1,0 +1,682 @@
+{
+  "meta": {
+    "title": "Tickloop Design System Blueprint",
+    "description": "Comprehensive styling and UX reference for the Tickloop dashboard showcase so AI teammates can ship consistent features.",
+    "version": "1.0.0",
+    "updated": "2025-11-16",
+    "owners": ["Design Systems"],
+    "status": "authoritative source of truth for Tickloop surfaces",
+    "related_assets": [
+      "design.json",
+      "tickloop-design-system/tailwind.config.js",
+      "tickloop-design-system/src/App.jsx"
+    ]
+  },
+  "guiding_principles": [
+    {
+      "name": "Clarity above all",
+      "directives": [
+        "Each view communicates a single storyline (navigation, summary, detail, action).",
+        "Use 24-32px gutters so Inter type ramps can breathe.",
+        "Hierarchy leans on scale, weight, hue shifts, and subtle shadows instead of hard borders."
+      ]
+    },
+    {
+      "name": "Friendly precision",
+      "directives": [
+        "Cards follow 24px radii and snap to the 12-column, 8px baseline grid.",
+        "Radius tokens (card 24px, button 12px, input 14px) keep the system approachable yet exact.",
+        "Icons stay line-based with soft corners and align to strict spacing tokens."
+      ]
+    },
+    {
+      "name": "Purposeful color",
+      "directives": [
+        "Neutrals structure the UI; saturated blues, purples, and oranges highlight data or actions.",
+        "Status hues appear on pills, chart bars, icons, and accent dots only to prevent noise.",
+        "Highlight cards use tinted backgrounds or gradients rather than opaque blocks."
+      ]
+    },
+    {
+      "name": "Quiet confidence",
+      "directives": [
+        "Motion stays subtle (~200ms ease-out) and always reinforces interaction meaning.",
+        "Shadows remain soft and dispersed; avoid harsh glows or outlines.",
+        "Copy is concise, directive, and data-led; reserve exclamation points."
+      ]
+    }
+  ],
+  "foundations": {
+    "layout": {
+      "grid": {
+        "columns": 12,
+        "gutter": 24,
+        "baseline": 8,
+        "max_content_width": 1200,
+        "page_margin_desktop": 32,
+        "page_margin_tablet": 24
+      },
+      "page_shell": {
+        "sidebar_width": 280,
+        "content_margin_left": 280,
+        "content_padding_desktop": 48,
+        "content_padding_tablet": 32,
+        "top_padding": 48,
+        "background": "bg-ambient-gradient (linear-gradient(135deg, #EEF2FF 0%, #FDFDFF 40%, #F8FBFF 100%))",
+        "scroll_behavior": "Sidebar is fixed; primary content scrolls independently on the right.",
+        "section_stack": [
+          "Header",
+          "Stat cards",
+          "Data summaries",
+          "Recommendation",
+          "Controls",
+          "Buttons",
+          "Activity chart",
+          "Overview table",
+          "Foundations panels"
+        ]
+      },
+      "surface_layers": [
+        {"layer": "L0 canvas", "z_index": 0, "treatment": "ambient gradient background"},
+        {"layer": "L1 cards_panels", "z_index": 1, "treatment": "white surfaces with card shadow"},
+        {"layer": "L2 interactive_overlays", "z_index": 2, "treatment": "filters, dropdowns, bulk bar"},
+        {"layer": "L3 floating_cta", "z_index": 3, "treatment": "Add new task button and toasts"}
+      ],
+      "spacing_rules": {
+        "card_gap": 24,
+        "section_margin": 32,
+        "sidebar_padding": 24,
+        "table_cell_padding_x": 16,
+        "table_cell_padding_y": 12,
+        "grid_template_stat_cards": "3 columns, gap 24px",
+        "grid_template_data_cards": "2 columns, gap 24px"
+      },
+      "breakpoints": {
+        "desktop": ">=1280px",
+        "tablet": "768px-1279px (sidebar collapses to 80px rail)",
+        "mobile": "<768px (stack cards and controls vertically)"
+      }
+    },
+    "color": {
+      "tokens": {
+        "neutrals": {
+          "background": "#F5F7FB",
+          "surface": "#FFFFFF",
+          "surface_muted": "#F9FAFE",
+          "border": "#ECEFF6",
+          "divider": "rgba(31, 37, 58, 0.08)"
+        },
+        "text": {
+          "primary": "#1C2340",
+          "secondary": "rgba(28, 35, 64, 0.65)",
+          "tertiary": "rgba(28, 35, 64, 0.45)",
+          "inverse": "#FFFFFF"
+        },
+        "brand": {
+          "primary": "#6C63FF",
+          "primary_hover": "#5A52F5",
+          "primary_soft": "rgba(108, 99, 255, 0.12)"
+        },
+        "complements": {
+          "blue": "#4C8DFF",
+          "aqua": "#35C2FF",
+          "violet": "#B450FF",
+          "black": "#0F152A"
+        },
+        "status": {
+          "success": {"fill": "#27AE60", "soft": "rgba(39, 174, 96, 0.12)"},
+          "warning": {"fill": "#F2994A", "soft": "rgba(242, 153, 74, 0.16)"},
+          "danger": {"fill": "#EB5757", "soft": "rgba(235, 87, 87, 0.14)"},
+          "info": {"fill": "#2D9CDB", "soft": "rgba(45, 156, 219, 0.18)"}
+        },
+        "data": {
+          "activity_high": "#6F7CFF",
+          "activity_medium": "#9AD0FF",
+          "project_tags": ["#4CD1A1", "#5E8BFF", "#FFB347"]
+        }
+      },
+      "backgrounds": {
+        "ambient": "linear-gradient(135deg, #EEF2FF 0%, #FDFDFF 40%, #F8FBFF 100%)",
+        "sidebar": "linear-gradient(180deg, #F7F2FF 0%, #F0F6FF 100%)",
+        "recommendation_card": "#EFF3FF"
+      },
+      "usage_rules": [
+        "Use brand-primary for headline metrics, links, and active pills.",
+        "Reserve complement hues for supporting data (badges, dots, charts).",
+        "Keep success/warning/danger colors scoped to pills, icons, or table rows that communicate status."
+      ]
+    },
+    "typography": {
+      "font_stack": "Inter, Segoe UI, Helvetica Neue, Arial, sans-serif",
+      "weights": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      },
+      "scale": [
+        {"token": "display", "size": 42, "line_height": 52, "weight": 600, "usage": "hero metrics and stat values"},
+        {"token": "h1", "size": 28, "line_height": 36, "weight": 600, "usage": "page titles"},
+        {"token": "h2", "size": 20, "line_height": 28, "weight": 600, "usage": "module headers"},
+        {"token": "h3", "size": 16, "line_height": 24, "weight": 600, "usage": "card titles"},
+        {"token": "body-large", "size": 16, "line_height": 26, "weight": 400, "usage": "feature copy"},
+        {"token": "body", "size": 14, "line_height": 22, "weight": 400, "usage": "table content"},
+        {"token": "caption", "size": 12, "line_height": 18, "weight": 500, "usage": "labels, pills, group titles"}
+      ],
+      "rules": [
+        "Sentence case everywhere except uppercase group labels shorter than 10 characters.",
+        "Letter spacing stays between 0 and +0.5.",
+        "Emphasize key numbers with color and size rather than bolding body text."
+      ]
+    },
+    "spacing": {
+      "base_unit": 4,
+      "scale": [
+        {"token": "space-xxs", "value": 4, "usage": "icon padding, chip gaps"},
+        {"token": "space-xs", "value": 8, "usage": "label-to-control spacing"},
+        {"token": "space-sm", "value": 12, "usage": "button paddings, tight stacks"},
+        {"token": "space-md", "value": 16, "usage": "table cell padding"},
+        {"token": "space-lg", "value": 24, "usage": "card gutters, stat card gaps"},
+        {"token": "space-xl", "value": 32, "usage": "section separation"},
+        {"token": "space-2xl", "value": 48, "usage": "page top/bottom padding"}
+      ],
+      "layout_rules": [
+        "Sidebar items align to an 8px vertical rhythm.",
+        "Cards never sit closer than 24px to each other.",
+        "Tables use 16px horizontal and 12px vertical padding per cell."
+      ]
+    },
+    "shape_and_radii": {
+      "card_radius": 24,
+      "button_radius": 12,
+      "input_radius": 14,
+      "segment_radius": 8,
+      "pill_radius": 999,
+      "avatar_radius": "full"
+    },
+    "elevation": {
+      "shadows": {
+        "card": "0 20px 40px rgba(15, 33, 75, 0.08)",
+        "card_hover": "0 22px 42px rgba(15, 33, 75, 0.12)",
+        "pill": "0 8px 20px rgba(13, 34, 75, 0.12)",
+        "cta": "0 10px 20px rgba(15, 0, 0, 0.15)"
+      }
+    },
+    "iconography": {
+      "style": "Outlined or mono icons with 2px strokes and soft corners (emoji placeholders in code should be swapped for custom glyphs).",
+      "sizes": {
+        "default": 20,
+        "button": 24,
+        "status_dot": 8
+      },
+      "color_usage": [
+        "Default icons use text-secondary (#1C2340 at 65% opacity).",
+        "Status icons inherit the hue of their accompanying pill or badge.",
+        "Notification icons sit inside circular ghost buttons with 12px padding."
+      ]
+    },
+    "motion_and_interaction": {
+      "timing": {
+        "default_transition": 200,
+        "overlay_fade": 120,
+        "hover_lift": 180
+      },
+      "easing": "cubic-bezier(0.4, 0.0, 0.2, 1)",
+      "states": {
+        "hover": "Increase shadow spread by ~2px and lighten fill by 2-3% in HSL.",
+        "focus": "Apply a 2px inner stroke or 3px outer ring using rgba(28,31,46,0.18).",
+        "selection": "Checkboxes fill with brand primary and cards gain a 2px left border.",
+        "disabled": "Drop opacity to 40% and remove shadows."
+      },
+      "feedback": {
+        "toast": "Bottom-right, card styling, includes icon + title + optional action."
+      }
+    }
+  },
+  "components": {
+    "app_shell": {
+      "role": "Ambient gradient canvas with fixed sidebar and scrollable content column.",
+      "structure": {
+        "min_height": "100vh",
+        "background": "bg-ambient-gradient",
+        "content_wrapper": {
+          "margin_left": 280,
+          "padding": 48,
+          "max_width": 1200,
+          "flow": "vertical stack with 24px gaps"
+        }
+      },
+      "usage": [
+        "Render Sidebar before the content wrapper for logical navigation order.",
+        "Keep top padding at 48px so the header card never touches the viewport edge.",
+        "On tablet collapse the sidebar to 80px and reduce the margin-left accordingly."
+      ]
+    },
+    "sidebar_navigation": {
+      "placement": "fixed; left 0, top 0, width 280px, height 100vh",
+      "background": "linear-gradient(180deg, #F7F2FF 0%, #F0F6FF 100%)",
+      "padding": 24,
+      "sections": ["avatar_summary", "main_navigation", "projects", "support", "cta_card"],
+      "avatar_summary": {
+        "avatar_size": 48,
+        "avatar_style": "circle, bg-brand-primary, text-white, font-semibold, shadow-lg",
+        "text_styles": {
+          "title": {"font": "text-sm font-semibold", "color": "#1C2340"},
+          "subtitle": {"font": "text-xs", "color": "rgba(28, 35, 64, 0.45)"}
+        }
+      },
+      "navigation_item": {
+        "layout": "full-width button, flex, gap 16px, padding 16px x 12px, rounded 12px",
+        "default": {
+          "background": "transparent",
+          "color": "rgba(28, 35, 64, 0.65)",
+          "hover": "brand-primary-soft fill"
+        },
+        "active": {
+          "background": "#FFFFFF",
+          "color": "#1C2340",
+          "shadow": "shadow-pill",
+          "indicator_bar": {"width": 4, "height": 24, "color": "#6C63FF", "offset_left": 24}
+        }
+      },
+      "project_item": {
+        "dot_size": 8,
+        "gap": 16,
+        "colors": ["#4CD1A1", "#5E8BFF", "#FFB347"],
+        "hover": "brand-primary-soft"
+      },
+      "support_links": {
+        "style": "ghost row identical to project items, text-secondary color"
+      },
+      "cta_card": {
+        "background": "gradient #6C63FF -> #B450FF",
+        "padding": 24,
+        "radius": 24,
+        "text_color": "#FFFFFF",
+        "button": {
+          "height": 32,
+          "radius": 12,
+          "background": "#FFFFFF",
+          "text_color": "#6C63FF",
+          "font": "text-sm font-medium"
+        }
+      }
+    },
+    "header_bar": {
+      "role": "Utility card with search and primary actions.",
+      "container": {
+        "background": "#FFFFFF",
+        "radius": 24,
+        "shadow": "card",
+        "padding": 24,
+        "margin_bottom": 24,
+        "layout": "flex, align-center, justify-between"
+      },
+      "elements": {
+        "search_input": {
+          "max_width": 448,
+          "height": 44,
+          "padding_left": 48,
+          "padding_right": 16,
+          "radius": 14,
+          "background_default": "#F9FAFE",
+          "border_default": "1px solid transparent",
+          "background_focus": "#FFFFFF",
+          "border_focus": "1px solid #6C63FF",
+          "icon_position": "16px from left, vertically centered",
+          "shortcut_pill": {
+            "text_style": "text-caption text-text-tertiary",
+            "background": "#FFFFFF",
+            "border": "1px solid #ECEFF6",
+            "padding": "4px vertical, 8px horizontal",
+            "radius": 6
+          }
+        },
+        "icon_button": {
+          "size": 40,
+          "radius": 12,
+          "background": "transparent",
+          "hover_background": "#F9FAFE",
+          "icon_size": 20
+        },
+        "floating_cta": {
+          "label": "Add new task",
+          "height": 44,
+          "padding_x": 24,
+          "radius": 12,
+          "background": "#0F152A",
+          "text_color": "#FFFFFF",
+          "shadow": "0 10px 20px rgba(15, 0, 0, 0.15)",
+          "icon_gap": 8,
+          "hover_background": "rgba(15, 21, 42, 0.8)"
+        }
+      }
+    },
+    "button_variants": {
+      "primary": {
+        "height": 44,
+        "padding_x": 24,
+        "radius": 12,
+        "font": "text-sm font-medium",
+        "background": "#0F152A",
+        "text_color": "#FFFFFF",
+        "hover_background": "#35395A",
+        "focus_ring": "0 0 0 3px rgba(28,31,46,0.18)",
+        "icon_gap": 8
+      },
+      "secondary": {
+        "height": 44,
+        "padding_x": 24,
+        "radius": 12,
+        "font": "text-sm font-medium",
+        "background": "transparent",
+        "border": "1px solid #ECEFF6",
+        "text_color": "#1C2340",
+        "hover_background": "rgba(108, 99, 255, 0.12)"
+      },
+      "icon_button": {
+        "size": 40,
+        "radius": 12,
+        "background": "transparent",
+        "hover_background": "#F9FAFE",
+        "icon_color": "#1C2340"
+      }
+    },
+    "stat_card": {
+      "purpose": "Showcase primary KPIs (Total Tasks, Active Projects, Team Members).",
+      "container": {
+        "background": "#FFFFFF",
+        "radius": 24,
+        "shadow": "card",
+        "padding": 24,
+        "height": 160,
+        "layout": "flex column justify-between"
+      },
+      "typography": {
+        "label": "text-sm text-text-secondary",
+        "value": "text-display text-brand-primary",
+        "support": "text-sm text-text-tertiary or brand link"
+      },
+      "states": {
+        "hover": "shadow-card-hover and slight lift (translateY -2px)"
+      }
+    },
+    "data_summary_card": {
+      "purpose": "Two-column data summaries with color-coded badges (Comments, Reports).",
+      "container": {
+        "background": "#FFFFFF",
+        "radius": 24,
+        "shadow": "card",
+        "padding": 24,
+        "gap": 16
+      },
+      "badges": {
+        "shape": "rounded-full",
+        "padding_x": 12,
+        "padding_y": 8,
+        "text_style": "text-caption font-medium",
+        "dot_size": 8,
+        "color_logic": "Use provided badge color for dot, text, and 12% alpha fill."
+      },
+      "states": {
+        "hover": "shadow-card-hover + translateY(-4px)"
+      }
+    },
+    "recommendation_card": {
+      "background": "#EFF3FF",
+      "radius": 24,
+      "padding": 24,
+      "icon": {
+        "container": 40,
+        "style": "circle with gradient (brand-primary -> complement-violet)",
+        "text_color": "#FFFFFF"
+      },
+      "copy": {
+        "body": "text-body-large text-text-primary",
+        "link": "text-sm text-brand-primary, underline on hover"
+      }
+    },
+    "segment_control": {
+      "purpose": "Period or filter selection (June, May, etc.).",
+      "container": {
+        "padding": 4,
+        "background": "#F9FAFE",
+        "radius": 8,
+        "gap": 4
+      },
+      "chip": {
+        "padding_x": 16,
+        "padding_y": 8,
+        "radius": 8,
+        "font": "text-sm",
+        "active": {
+          "background": "#FFFFFF",
+          "text_color": "#1C2340",
+          "font_weight": 500,
+          "shadow": "pill"
+        },
+        "inactive": {
+          "background": "transparent",
+          "text_color": "rgba(28, 35, 64, 0.65)",
+          "border": "1px dashed rgba(28, 35, 64, 0.18)"
+        }
+      }
+    },
+    "status_pill": {
+      "dimensions": {
+        "padding_x": 14,
+        "padding_y": 4,
+        "radius": 999,
+        "font": "text-caption"
+      },
+      "variants": {
+        "completed": {"background": "rgba(76, 209, 161, 0.18)", "text": "#27AE60"},
+        "in-review": {"background": "rgba(108, 99, 255, 0.12)", "text": "#6C63FF"},
+        "in-progress": {"background": "rgba(58, 123, 213, 0.14)", "text": "#2D9CDB"},
+        "info": {"background": "rgba(45, 156, 219, 0.18)", "text": "#2D9CDB"}
+      }
+    },
+    "priority_tag": {
+      "dimensions": {
+        "padding_x": 12,
+        "padding_y": 4,
+        "gap": 6,
+        "radius": 999,
+        "font": "text-caption"
+      },
+      "variants": {
+        "high": {"background": "#FFF4EC", "text": "#F2994A", "icon": "fire"},
+        "medium": {"background": "#F3F6FF", "text": "#6F7CFF", "icon": "bolt"},
+        "low": {"background": "#F0F9FF", "text": "#2D9CDB", "icon": "pin"}
+      }
+    },
+    "avatar": {
+      "sizes": {
+        "default": 40,
+        "table": 32,
+        "large": 48
+      },
+      "style": "circle, gradient fill (brand-primary -> complement-violet), white 2px stroke, drop shadow, text-white initials.",
+      "label_stack": {
+        "name": "text-sm font-medium",
+        "title": "text-caption text-text-secondary"
+      }
+    },
+    "avatar_stack": {
+      "layout": "flex with -8px horizontal overlap",
+      "display_capacity": 3,
+      "overflow_token": {
+        "size": 32,
+        "background": "#F9FAFE",
+        "text_color": "rgba(28, 35, 64, 0.45)",
+        "label": "+n"
+      }
+    },
+    "activity_chart": {
+      "container": {
+        "background": "#FFFFFF",
+        "radius": 24,
+        "shadow": "card",
+        "padding": 24,
+        "height": 220
+      },
+      "legend": {
+        "items": [
+          {"label": "High Intensity", "color": "#6F7CFF"},
+          {"label": "Medium Intensity", "color": "#9AD0FF"}
+        ],
+        "spacing": 16,
+        "dot_size": 12
+      },
+      "grid": {
+        "lines": 5,
+        "color": "#ECEFF6",
+        "height": 220
+      },
+      "bars": {
+        "max_value": 100,
+        "available_height": 180,
+        "width": 40,
+        "gap": 16,
+        "colors": {
+          "high": "#6F7CFF",
+          "medium": "#9AD0FF"
+        },
+        "behavior": "Stacked columns per time label with hover opacity 80%"
+      },
+      "x_axis": {
+        "labels": ["10am", "11am", "12pm", "1pm", "2pm", "3pm", "4pm", "5pm"],
+        "style": "text-caption text-text-tertiary",
+        "alignment": "center below each column"
+      }
+    },
+    "overview_table": {
+      "container": {
+        "background": "#FFFFFF",
+        "radius": 24,
+        "shadow": "card",
+        "border": "1px solid transparent",
+        "header_padding": 24
+      },
+      "header_row": {
+        "height": 48,
+        "style": "border-bottom 1px solid #ECEFF6",
+        "text_style": "text-caption uppercase text-text-tertiary",
+        "checkbox": {
+          "size": 16,
+          "border": "#ECEFF6",
+          "checked_color": "#6C63FF"
+        }
+      },
+      "rows": {
+        "height": 72,
+        "padding_x": 16,
+        "striping": "even rows use rgba(109,99,255,0.03)",
+        "hover": "background rgba(109,99,255,0.06)",
+        "selected": "2px left border in brand-primary"
+      },
+      "columns": [
+        "Selection checkbox",
+        "Project name (text-sm font-medium)",
+        "Assign (AvatarStack, max 3)",
+        "Email (text-sm text-secondary)",
+        "Status (StatusPill)",
+        "Priority (PriorityTag)",
+        "Date (text-sm text-secondary)"
+      ],
+      "bulk_actions_trigger": "Show bulk action bar when selectedRows > 0."
+    },
+    "bulk_action_bar": {
+      "position": "fixed bottom 32px from viewport, centered via translateX(-50%)",
+      "container": {
+        "background": "rgba(255,255,255,0.95)",
+        "backdrop_blur": true,
+        "radius": 20,
+        "shadow": "card",
+        "padding": "16px vertical, 24px horizontal",
+        "border": "1px solid #ECEFF6",
+        "gap": 16
+      },
+      "content": {
+        "selection_label": "text-sm font-medium text-text-primary",
+        "divider": {"width": 1, "height": 24, "color": "#ECEFF6"},
+        "icon_buttons": {
+          "size": 32,
+          "radius": 12,
+          "hover_background": "#F9FAFE"
+        },
+        "link_action": {
+          "style": "text-sm text-brand-primary, underline on hover"
+        }
+      }
+    }
+  },
+  "patterns": {
+    "card_grid": {
+      "description": "Primary cards sit in 12-column grids split into thirds (3 x stat cards) or halves (2 x data cards) with 24px gaps and consistent 24px internal padding.",
+      "guidelines": [
+        "Keep cards aligned to the baseline grid so typography lines match across rows.",
+        "Never mix tinted and white cards in the same row without at least 24px separation."
+      ]
+    },
+    "data_filters": {
+      "description": "Segment controls manage timeframes or quick filters; stack status pills or priority tags beside controls when multiple filters are needed.",
+      "guidelines": [
+        "Default to the most recent month and ensure there is always an active chip.",
+        "When multiple filter groups exist, separate them by 24px and mirror the same chip styles for consistency."
+      ]
+    },
+    "table_selection": {
+      "description": "Checkboxes in the Overview Table trigger the floating bulk bar with contextual actions.",
+      "guidelines": [
+        "Bulk bar appears only when at least one row is selected and disappears with a fade after clearing selection.",
+        "Ensure keyboard focus moves to the bar when it appears so actions are reachable without a mouse."
+      ]
+    },
+    "feedback": {
+      "description": "Global feedback uses toast patterns that reuse card styling and appear above the bulk bar layer.",
+      "guidelines": [
+        "Limit to two concurrent toasts; stack vertically with 12px gap.",
+        "Success uses status-success fill icon; warnings use status-warning, both on soft backgrounds."
+      ]
+    }
+  },
+  "accessibility": {
+    "color_contrast": "Primary text (#1C2340) on white yields >12:1 contrast; maintain >=4.5:1 for all body content and >=3:1 for large display numerals on tinted backgrounds.",
+    "focus_management": [
+      "All interactive elements must receive the shared 2px inner stroke or 3px focus ring.",
+      "Bulk action bar actions should be part of the same tab order as table rows."
+    ],
+    "keyboard": [
+      "Provide keyboard toggles for SegmentControl (ArrowLeft/ArrowRight).",
+      "Table checkboxes must be operable with space/enter and announce selection counts."
+    ],
+    "motion": "Honor prefers-reduced-motion by disabling translateY effects and only adjusting opacity.",
+    "copy": [
+      "Use sentence case, action-first verbs, and supply context (e.g., 23 completed today).",
+      "Never rely on color alone; pair pills with icons or text labels."
+    ]
+  },
+  "future_feature_guidelines": {
+    "layout": [
+      "Extend the 12-column grid for any new sections; avoid bespoke widths.",
+      "Reserve at least 24px above and below any new card rows to keep the airy rhythm.",
+      "For new side panels, reuse the 280px width to maintain balance with the sidebar."
+    ],
+    "data_viz": [
+      "Use the activity_high (#6F7CFF) and activity_medium (#9AD0FF) palette for stacked or area charts before introducing new hues.",
+      "Axis labels should stay in caption style at 65% opacity with hidden axes when possible.",
+      "Legends align right and use pill treatments with the same fill as the data marks."
+    ],
+    "component_extension": [
+      "New buttons should inherit the primary/secondary tokens; introduce tertiary variants only if they map to ghost patterns already used in the header.",
+      "Any new pills or tags should reuse the status or priority color tokens.",
+      "Modals or drawers inherit card radius (24px) and the same shadow tokens."
+    ],
+    "content": [
+      "Pair every metric with a support line or action (e.g., View all projects) to maintain narrative clarity.",
+      "Write microcopy in 45-65 character sentences and include units/timeframes for all numbers.",
+      "Anchor new CTAs near related data so the storyline remains contextual."
+    ]
+  }
+}
